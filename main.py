@@ -4,6 +4,8 @@ from src.utils.db import Base, engine
 from src.tasks.router import task_router
 from src.user.router import user_router
 
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="This is my Task Manager Application")
 
 app.add_middleware(
