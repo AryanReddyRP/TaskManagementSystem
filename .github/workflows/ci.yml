@@ -21,7 +21,7 @@ jobs:
 
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: "0909"
+          POSTGRES_PASSWORD: ci_password
           POSTGRES_DB: postgres
 
         ports:
@@ -66,12 +66,13 @@ jobs:
 
 
       # -----------------------------
-      # Verify PostgreSQL
+      # Check PostgreSQL
       # -----------------------------
 
       - name: Check PostgreSQL
         env:
-          PGPASSWORD: 0909
+          PGPASSWORD: ci_password
+
         run: |
           pg_isready -h localhost -p 5432 -U postgres
           psql -h localhost -p 5432 -U postgres -d postgres -c "SELECT 1;"
@@ -83,13 +84,17 @@ jobs:
 
       - name: Run tests
         env:
-          DB_CONNECTION: postgresql://postgres:0909@localhost:5432/postgres
-          TEST_DB_CONNECTION: postgresql://postgres:0909@localhost:5432/postgres
 
+          # Database
+          DB_CONNECTION: postgresql://postgres:ci_password@localhost:5432/postgres
+          TEST_DB_CONNECTION: postgresql://postgres:ci_password@localhost:5432/postgres
+
+          # JWT
           SECRET_KEY: test-secret-key
           ALGORITHM: HS256
           EXP_TIME: 30
 
+          # Mail
           MAIL_USERNAME: test@example.com
           MAIL_PASSWORD: test-password
           MAIL_FROM: test@example.com
