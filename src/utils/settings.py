@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     )
 
     DB_CONNECTION: str
-    TEST_DB_CONNECTION: str
+    TEST_DB_CONNECTION: str | None = None
 
     SECRET_KEY: str
     ALGORITHM: str
