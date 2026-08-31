@@ -1,7 +1,7 @@
+import os
 import requests
 
-
-BASE_URL = "http://localhost:8000"
+BASE_URL = os.getenv("API_URL", "http://localhost:8000")
 
 
 # --------------------------------------------------
