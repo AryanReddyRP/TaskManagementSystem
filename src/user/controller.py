@@ -127,7 +127,7 @@ def forgot_password(
     )
 
     reset_link = (
-        f"http://localhost:8501/?reset_token={reset_token}"
+    f"{settings.FRONTEND_URL}/?reset_token={reset_token}"
     )
 
     bg_tasks.add_task(
@@ -194,20 +194,3 @@ def reset_password(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired reset token"
         )
-
-# def is_authenticated(request: Request, db: Session):
-#     try:
-#         token = request.headers.get("authorization")
-#         if not token:
-#             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorised")
-#         token = token.split(" ")[-1]
-#         data = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
-#         user_id = data.get("_id")
-
-#         user = db.query(UserModel).filter(UserModel.id == user_id).first()
-#         if not user:
-#             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorised")
-
-#         return user
-#     except InvalidTokenError:
-#         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorised")

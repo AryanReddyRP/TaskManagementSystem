@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     MAIL_FROM: str
     MAIL_PORT: int
     MAIL_SERVER: str
+    FRONTEND_URL: str
+
 
 
 settings = Settings()
